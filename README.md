@@ -85,6 +85,13 @@ npm run build:web
 ```
 ichigojam-term-esp32/
 ├── ichigojam-term-esp32.ino   # ESP32スケッチ (WiFi/HTTP/WS/UARTブリッジ)
+├── index.html                 # GitHub Pages用ランディング
+├── flash/                     # Web Serial書き込みページ
+│   ├── index.html
+│   ├── manifest.json
+│   └── fw/
+│       ├── c3/                # XIAO ESP32-C3用パーツ
+│       └── c6/                # XIAO ESP32-C6用パーツ
 ├── src/
 │   └── web_page.h             # 生成物: web/index.html のPROGMEM埋め込み
 ├── web/
@@ -94,9 +101,9 @@ ichigojam-term-esp32/
 │   └── devserver.js           # 開発用: 仮想IchigoJam + WSサーバー
 ├── tests/
 │   └── browser-smoke.js       # ブラウザ操作テスト (Firefox + geckodriver)
+├── firmware/                  # 書き込み済みファームウェア
 ├── package.json
 └── README.md
-```
 
 ## 開発用サーバー（実機なしで動作確認）
 
@@ -117,6 +124,16 @@ npm test        # devserver に対する Firefox ブラウザスモークテス�
 ```
 
 `npm test` には Firefox と geckodriver が必要です。
+
+### ブラウザから書き込み（Web Serial / Chrome 推奨）
+
+esptool-js による Web 書き込みページがあります。Chrome または Edge で以下の URL を開き、USB 接続の XIAO に直接書き込めます。
+
+- <https://tomos2027.github.io/ichigojam-term-esp32/flash/>
+
+対応ボード: Seeed Studio XIAO ESP32-C3 / ESP32-C6
+
+> Firefox、Safari、iOS ではご利用になれません。これらのブラウザをご利用の場合は、[リリースから `.bin` ファイルをダウンロード](https://github.com/tomos2027/ichigojam-term-esp32/releases) して `esptool.py` で書き込んでください。
 
 ### arduino-cli でのビルド例
 

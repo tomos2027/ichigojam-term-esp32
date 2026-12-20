@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IchigoJam TERM - Web 書き込み</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px;
+    background: #1a1a1a; color: #eee;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    max-width: 720px; margin: 0 auto;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .version { color: #888; font-size: 0.85rem; margin-bottom: 24px; }
+  a { color: #6cf; }
+
+  /* EWT button overrides */
+  esp-web-install-button > a {
+    display: inline-block; padding: 12px 32px;
+    background: #2a7a4a; color: #fff; text-decoration: none;
+    border-radius: 8px; font-size: 1.1rem; font-weight: bold;
+    margin: 12px 0;
+  }
+  esp-web-install-button > a:hover { background: #36a05c; }
+
+  .info-box {
+    background: #262626; border-left: 4px solid #666;
+    border-radius: 4px; padding: 16px; margin: 20px 0;
+    font-size: 0.9rem; line-height: 1.6;
+  }
+  .info-box.warning { border-left-color: #e9a831; }
+  .info-box.error { border-left-color: #e94141; }
+  .info-box.success { border-left-color: #2a7a4a; }
+
+  code {
+    background: #333; padding: 2px 6px; border-radius: 3px;
+    font-size: 0.85rem;
+  }
+  pre {
+    background: #111; padding: 12px; border-radius: 6px;
+    overflow-x: auto; font-size: 0.85rem; line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; }
+
+  details { margin: 16px 0; }
+  summary { cursor: pointer; color: #aaa; user-select: none; }
+</style>
+</head>
+<body>
+
+<h1>IchigoJam TERM for ESP32</h1>
+<p class="version">Version 1.0.0 &mdash; Seeed Studio XIAO ESP32-C3 / ESP32-C6</p>
+
+<!-- EWT Install Button -->
+<esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+
+<!-- Content shown when JS disabled or button not supported -->
+<noscript>
+  <div class="info-box error">
+    <strong>JavaScript が無効です。</strong>ファームウェアの書き込みには JavaScript が必要です。
+    <a href="https://github.com/tomos2027/ichigojam-term-esp32/releases" target="_blank">
+      リリースからダウンロード</a>して <code>esptool.py</code> で書き込んでください。
+  </div>
+</noscript>
+
+<div class="info-box">
+  <strong>使い方</strong><br>
+  1. XIAO ESP32-C3 または ESP32-C6 を USB で PC に接続<br>
+  2. 下の「<strong>デバイスにインストール</strong>」ボタンをクリック<br>
+  3. ポートを選択して「接続」をクリック<br>
+  4. 自動的に消去・書き込み・リセットが行われます
+</div>
+
+<div class="info-box warning">
+  <strong>注意</strong><br>
+  • このブラウザは Web Serial に<strong>対応していません</strong>。<br>
+  • <strong>Google Chrome</strong> または <strong>Microsoft Edge</strong>（PC・Android）をご利用ください。<br>
+  • Firefox、Safari、iOS（iPhone / iPad）ではご利用になれません。
+</div>
+
+<details>
+  <summary>手動書き込み（esptool.py）</summary>
+  <div class="info-box">
+    <p><strong>必要なもの</strong></p>
+    <ul>
+      <li>esptool.py — <code>pip install esptool</code></li>
+      <li>リリースから <code>XIAO-ESP32C3-firmware.bin</code> または <code>XIAO-ESP32C6-firmware.bin</code> をダウンロード</li>
+    </ul>
+    <p><strong>コマンド</strong></p>
+    <pre><code># ESP32-C3
+esptool.py --chip esp32c3 --port /dev/ttyACM0 --baud 460800 write_flash 0 XIAO-ESP32C3-firmware.bin
+
+# ESP32-C6
+esptool.py --chip esp32c6 --port /dev/ttyACM0 --baud 460800 write_flash 0 XIAO-ESP32C6-firmware.bin</code></pre>
+    <p>
+      <a href="https://github.com/tomos2027/ichigojam-term-esp32/releases" target="_blank">
+        Releases ページ &rarr;
+      </a>
+    </p>
+  </div>
+</details>
+
+<div style="margin-top:24px; font-size:0.8rem; color:#666;">
+  <a href="./">トップ</a> &middot;
+  <a href="https://github.com/tomos2027/ichigojam-term-esp32" target="_blank">GitHub</a> &middot;
+  <a href="https://github.com/tomos2027/ichigojam-term-esp32/releases" target="_blank">リリース</a>
+</div>
+
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+
+</body>
+</html>
