@@ -1,0 +1,16 @@
+{
+  "name": "ichigojam-term-esp32",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IchigoJam TERM for ESP32 (HTTP + WebSocket + UART bridge)",
+  "scripts": {
+    "devserver": "node scripts/devserver.js",
+    "build:web": "node scripts/build_webpage.js",
+    "check": "node --check scripts/devserver.js && node --check scripts/build_webpage.js && node --check tests/browser-smoke.js",
+    "test": "node tests/browser-smoke.js"
+  },
+  "engines": {
+    "node": ">=12"
+  },
+  "license": "UNLICENSED"
+}
